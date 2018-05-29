@@ -1,8 +1,7 @@
-# 以下是学习python的一些笔记
-
-# 笔记来自于慕课网：Python入门（廖雪峰）
-
 #-*-coding:utf-8-*-
+#python运算符
+#http://www.runoob.com/python/python-operators.html
+
 #2-3 第一个Python程序
 print'hello ,world'
 
@@ -265,18 +264,19 @@ t = ('a', 'b', ('A', 'B'))
 
 
 
-
+#5-1 Python之if语句
 
 age = 20
 if age >= 18:
     print 'your age is', age
     print 'adult'
 print 'END'
-#Python代码的缩进规则。具有相同缩进的代码被视为代码块
+#Python代码的缩进规则。具有相同缩进的代码被视为代码块 最好：四个空格
 # if 语句后接表达式，然后用:表示代码块开始。
 #如果你在Python交互环境下敲代码，还要特别留意缩进，并且退出缩进需要多敲一行回车
+#交互环境是指输入后立即反馈结果的环境
 
-
+#5-2 Python之 if-else
 if age < 18:
     print 'teenager'
 
@@ -294,7 +294,14 @@ if age >= 18:
 else:
     print 'teenager'
 
+#test
+score = 50
+if score >=60:
+    print 'passed'
+else:
+    print 'failed'
 
+#5-3 Python之 if-elif-else
 if age >= 18:
     print 'adult'
 else:
@@ -324,7 +331,7 @@ elif score >=60:
 else:
     print 'failed'
 
-#for循环
+#5-4 Python之 for循环
 L = ['Adam', 'Lisa', 'Bart']
 for name in L:
     print name
@@ -335,6 +342,15 @@ for score in L :
     sum=sum+score
 print sum / 4
 
+#第二次写的
+sum = 0.0
+L = [75,92,59,68]
+for score in L:
+    sum = sum + score
+avg = sum/4
+print avg
+
+#5-5 Python之 while循环
 #while根据表达式判断循环是否结束
 N = 10
 x = 0
@@ -349,7 +365,7 @@ while x < 100 and x%2!=0:
     sum=sum+x
     x = x + 1
 print sum
-#上面的写法 x=2时就终止啦
+#上面的写法 x=1时就终止啦
 #下面正确
 sum = 0
 x = 1
