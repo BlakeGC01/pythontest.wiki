@@ -374,7 +374,7 @@ while x < 100:
     x = x + 2
 print sum
 
-#break停止语句
+#5-6 Python之 break退出循环
 sum = 0
 x = 1
 while True:
@@ -396,6 +396,7 @@ while True:
        break
 print sum
 
+#5-7 Python之 cotinue退出循环
 #统计平均数
 L = [75, 98, 59, 81, 66, 43, 69, 85]
 sum = 0.0
@@ -428,20 +429,474 @@ while True:
     sum = sum + x
 print sum
 
-#多重循 或 嵌套循环
+#Python之多重循环
 for x in ['A', 'B', 'C']:
     for y in ['1', '2', '3']:
         print x + y
 
-for x in [1,2,3,4,5,6,7,8,9]:
-    for y in [1,2,3,4,5,6,7,8,9]:
-        if  x<y:
+for x in [0,1,2,3,4,5,6,7,8,9]:
+    for y in [0,1,2,3,4,5,6,7,8,9]:
+        if x<y:
             print x*10+y
 
+#6-1 Python之什么是dict
+#dict 表示“名字”-“成绩”，如下
+d = {
+    'Adam':95,
+    'Lisa':85,
+    'Bart':59
+}
+
+#我们把名字称为key，对应的成绩称为value，dict就是通过 key 来查找 value
+
+#len() 函数可以计算任意集合的大小
+print len(d)
+#上面len(d)=3 一个 key-value 算一个，因此，dict大小为3
+
+#6-2 Python之访问dict
+d = {
+    'Adam':95,
+    'Lisa':85,
+    'Bart':59
+}
+print d['Adam']
+#list 必须使用索引返回对应的元素，而dict使用key.key必须存在
+#避免错误的方法有两种
+#一是先判断一下 key 是否存在，用 in 操作符：
+d = {
+    'Adam':95,
+    'Lisa':85,
+    'Bart':59
+}
+if 'Adam' in d:
+    print d['Adam']
+if 'Paul' in d:
+    print d['Paul']
+#第二种情况为false。
+#如果 'Paul' 不存在，if语句判断为False，自然不会执行 print d['Paul']
+#二是使用dict本身提供的一个 get 方法，在Key不存在的时候，返回None
+d = {
+    'Adam': 95,
+    'Lisa': 85,
+    'Bart': 59
+}
+print d.get('Bart')
+print d.get('Paul')
+
+#6-3 Python中dict的特点
+#1：查找速度快，无论dict有10个元素还是10万个元素，查找速度都一样
+#2: 存储的key-value序对是没有顺序的
+#3: key 的元素必须不可变
 
 d = {
     'Adam': 95,
     'Lisa': 85,
     'Bart': 59
 }
-len(d)
+print d
+#打印顺序 并非dict中的顺序
+
+#-*-coding:utf-8-*-
+d = {
+    '123': [1, 2, 3],  # key 是 str，value是list
+    123: '123',  # key 是 int，value 是 str
+    ('a', 'b'): True  # key 是 tuple，并且tuple的每个元素都是不可变对象，value是 boolean
+}
+
+print d
+# d中key值不能为list，因为list可变
+
+#6-4 Python更新dict
+#d可变 可以增加
+d = {
+    'Adam': 95,
+    'Lisa': 85,
+    'Bart': 59
+}
+d['Paul'] = 72
+
+#也可以替换
+d = {
+    'Adam': 95,
+    'Lisa': 85,
+    'Bart': 59
+}
+d['Bart'] = 60
+print d
+
+#6-5 Python之 遍历dict
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+for key in d:
+    print key
+#输出name:score
+d = {
+    'Adam': 95,
+    'Lisa': 85,
+    'Bart': 59
+}
+for name in d:
+    print name,':',d[name]
+
+#6-6 Python中什么是set
+#set持有一系列元素，这一点和 list 很像，
+#但是set的元素没有重复，而且是无序的，这点和 dict 的 key很像。
+#创建 set 的方式是调用 set() 并传入一个 list
+s = set(['A', 'B', 'C'])
+print s
+#结果无序
+s = set(['A', 'B', 'C', 'C'])
+print s
+#不包含重复元素
+
+s = set(['Adam','Lisa','Bart','Paul'])
+print s
+
+
+#6-7 Python之访问set
+s = set(['Adam','Lisa','Bart','Paul'])
+print 'Adam' in s
+
+#6-8 Python之 set的特点
+#set的内部结构和dict很像，唯一区别是不存储value，因此，判断一个元素是否在set中速度很快。
+#set存储的元素和dict的key类似，必须是不变对象，因此，任何可变对象是不能放入set中的。
+#最后，set存储的元素也是没有顺序的。
+
+#判断用户是否输入的是一个有效的兴趣
+#-*-coding:utf-8-*-
+x = '???' # 用户输入的字符串
+if x!= 'MON' and x!= 'TUE' and x!= 'WED' and x!= 'THU' and x!= 'FRI' and x!= 'SAT' and x!= 'SUN':
+    print 'input error'
+else:
+    print 'input ok'
+#这样比价繁琐，可以用set
+#-*-coding:utf-8-*-
+weekdays = set(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'])
+x = '???' # 用户输入的字符串
+if x in weekdays:
+    print 'input ok'
+else:
+    print 'input error'
+
+
+months = set(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])
+x1 = 'Feb'
+x2 = 'Sun'
+
+if x1 in months:
+    print 'x1: ok'
+else:
+    print 'x1: error'
+
+if x2 in months:
+    print 'x2: ok'
+else:
+    print 'x2: error'
+
+#6-9 Python之遍历set
+s = set(['Adam', 'Lisa', 'Bart'])
+for name in s:
+    print name
+
+s = set([('Adam', 95), ('Lisa', 85), ('Bart', 59)])
+for x in s:
+    print x[0],':',x[1]
+#由于 set 里面的每一个元素都是 tuple 类型数据
+#所以可以对每个 set 里面的元素使用tuple 元素访问方式访问并读取
+
+#6-10 Python之 更新set
+#一是把新的元素添加到set中，二是把已有元素从set中删除。
+
+#添加元素 用add（）
+s = set([1, 2, 3])
+s.add(4)
+print s
+
+#如果添加的元素已经存在于set中，add()不会报错，但是不会加进去了
+s = set([1, 2, 3])
+s.add(3)
+print s
+
+#删除元素 用remove（）
+s = set([1, 2, 3, 4])
+s.remove(4)
+print s
+
+#删除没有的元素会报错
+
+#给定一个list，对list中的每一个元素，如果在set中，就将其删除，如果不在set中，就添加进去。
+s = set(['Adam', 'Lisa', 'Paul'])
+L = ['Adam', 'Lisa', 'Bart', 'Paul']
+for name in L:
+    if name in s:
+        s.remove(name)
+    else:
+        s.add(name)
+print s
+
+#7-2 Python之调用函数
+#调用 abs 函数（绝对值函数）
+print abs(-20)
+#查询函数 help(abs)
+help(abs)
+#比较函数 cmp(x, y)
+print cmp(1, 2)
+print cmp(2, 1)
+print cmp(3, 3)
+
+#Python内置的常用函数还包括数据类型转换函数
+# int()函数可以把其他数据类型转换为整数：
+print int(12.34)
+#str()函数把其他类型转换成 str（字符串）
+print str(123)
+
+
+L = []
+x = 1
+N = 100
+while x<=N:
+    L.append(x*x)
+    x=x+1
+print sum(L)
+
+#sum()函数接受一个list作为参数，并返回list所有元素之和。
+#请计算 1*1 + 2*2 + 3*3 + ... + 100*100。
+L = []
+x = 1
+N = 100
+while x<=N:
+    L.append(x*x)
+    x=x+1
+print sum(L)
+
+
+#在Python中，定义一个函数要使用 def 语句，
+#依次写出函数名、括号、括号中的参数和冒号:，
+#然后，在缩进块中编写函数体，函数的返回值用 return 语句返回。
+
+def my_abs(x):
+    if x >= 0:
+        return x
+    else:
+        return -x
+
+#定义一个 square_of_sum 函数，它接受一个list，返回list中每个元素平方的和
+def square_of_sum(L):
+    sum = 0
+    for x in L:
+        sum = sum + x**2
+    return sum
+print square_of_sum([1, 2, 3, 4, 5])
+print square_of_sum([-5, 0, 5, 15, 25])
+
+#7-4 Python函数之返回多值
+#math包提供了sin()和 cos()函数，我们先用import引用它
+import math
+def move(x, y, step, angle):
+    nx = x + step * math.cos(angle)
+    ny = y - step * math.sin(angle)
+    return nx, ny
+x, y = move(100, 100, 60, math.pi / 6)
+print x, y
+r = move(100, 100, 60, math.pi / 6)
+print r
+#其实这只是一种假象，Python函数返回的仍然是单一值
+
+#求解 二元一次方程 ax² + bx + c = 0
+import math
+def quadratic_equation(a, b, c):
+    de=b*b-4*a*c
+    if de>=0:
+        x1=(-b+math.sqrt(de))/(2*a)
+        x2=(-b-math.sqrt(de))/(2*a)
+        return x1,x2
+print quadratic_equation(2, 3, 0)
+print quadratic_equation(1, -6, 5)
+
+
+#如果一个函数在内部调用自身本身，这个函数就是递归函数。
+#计算阶乘 n! = 1 * 2 * 3 * ... * n，用函数 fact(n)表示
+def fact(n):
+    if n==1:
+        return 1
+    return n * fact(n - 1)
+
+print fact(5)
+
+#递归调用的次数过多，会导致栈溢出。如fact(100)
+
+
+#8-1对list进行切片
+#喧哗方法
+L = ['Adam', 'Lisa', 'Bart', 'Paul']
+r = []
+n = 3
+for i in range(n):
+    r.append(L[i])
+
+print r
+
+print L[0:3]
+#L[0:3]表示，从索引0开始取，直到索引3为止
+#但不包括索引3。即索引0，1，2，正好是3个元素。
+
+print L[:]
+#：表示从头到尾 L[:]实际上复制出了一个新list。
+
+print L[::2]
+#第三个参数表示每N个取一个，上面的 L[::2] 会每两个元素取出一个来，也就是隔一个取一个。
+
+
+L = range(1, 101)
+print L[:10]
+print L[2::3]
+print L[4:50:5]
+
+#8-2 倒序切片
+L = ['Adam', 'Lisa', 'Bart', 'Paul']
+print L[-2:]
+print L[:-2]
+print L[-3:-1]
+print L[-4:-1:2]
+
+L = range(1, 101)
+print L[-10:]
+print L[4::5][-10:]
+
+#8-3 对字符串切片
+print 'ABCDEFG'[:3]
+print 'ABCDEFG'[-3:]
+print 'ABCDEFG'[::2]
+
+#字符串首字母大写 s.upper()为变成大写的函数
+def firstCharUpper(s):
+    return s[0:1].upper()+s[1:]
+
+print firstCharUpper('hello')
+print firstCharUpper('sunday')
+print firstCharUpper('september')
+
+#9-1 迭代
+
+for i in [6,7,8]:
+    print i
+
+d = {
+    'Adam':95,
+    'Lisa':85,
+    'Bart':59
+}
+for i in d：
+    print i
+
+#9-2 索引迭代
+L = ['Adam', 'Lisa', 'Bart', 'Paul']
+for index, name in enumerate(L):
+    print index, '-', name
+#使用 enumerate() 函数，我们可以在for循环中同时绑定索引index和元素name。
+#由 enumerate() 函数自动把每个元素变成 (index, element) 这样的tuple，
+#再迭代，就同时获得了索引和元素本身。
+
+#test：zip()函数可以把两个 list 变成一个 list：
+print zip([10, 20, 30], ['A', 'B', 'C'])
+
+L = ['Adam', 'Lisa', 'Bart', 'Paul']
+N = range(1, 5)
+for index, name in zip(N,L):
+    print index, '-', name
+
+#9-3 迭代dict的value
+#迭代dict只能拿到key
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+for v in d:
+    print v
+#dict 对象有一个 values() 方法，这个方法把dict转换成一个包含所有value的list。
+#这样，我们迭代的就是 dict的每一个 value：
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+print d.values()
+for v in d.values():
+    print v
+
+
+
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+print d.itervalues()
+for v in d.itervalues():
+    print v
+
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59, 'Paul': 74 }
+sum = 0.0
+for v in d.values():
+    sum = sum + v
+avg = sum/4
+print avg
+
+#9-4 迭代dict的key和value
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+print d.items()
+
+for key, value in d.items():
+    print key, ':', value
+
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+print d.iteritems()
+for key, value in d.items():
+    print key, ':', value
+
+
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59, 'Paul': 74 }
+sum = 0.0
+for k, v in d.items():
+    sum = sum + v
+    print k,':',v
+    avg=sum/len(d)
+print 'average', ':', avg
+
+
+#10-1生成列表
+#生成list
+print range(1, 11)
+#生成[1x1, 2x2, 3x3, ..., 10x10]
+L = []
+for x in range(1, 11):
+    L.append(x * x)
+print L
+#列表生成式则可以用一行语句代替循环生成上面的list
+L = [x * x for x in range(1, 11)]
+print L
+
+#练习
+#请利用列表生成式生成列表 [1x2, 3x4, 5x6, 7x8, ..., 99x100]
+#提示：range(1, 100, 2) 可以生成list [1, 3, 5, 7, 9,...]
+print [x*(x+1) for x in range(1,100,2)]
+
+
+#10-2 复杂表达式
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+tds = ['<tr><td>%s</td><td>%s</td></tr>' % (name, score) for name, score in d.iteritems()]
+print '<table>'
+print '<tr><th>Name</th><th>Score</th><tr>'
+print '\n'.join(tds)
+print '</table>'
+
+d = { 'Adam': 95, 'Lisa': 85, 'Bart': 59 }
+def generate_tr(name, score):
+    if score < 60:
+        return '<tr><td>%s</td><td style="color:red">%s</td></tr>' % (name, score)
+    return '<tr><td>%s</td><td>%s</td></tr>' % (name, score)
+tds = [generate_tr(name, score) for name, score in d.iteritems()]
+print '<table border="1">'
+print '<tr><th>Name</th><th>Score</th><tr>'
+print '\n'.join(tds)
+print '</table>'
+
+#10-3 条件过滤
+print [x * x for x in range(1, 11) if x % 2 == 0]
+
+
+x='a'
+print x.upper()
+#isinstance(x, str) 可以判断变量 x 是否是字符串
+#字符串的 upper() 方法可以返回大写的字母。
+def toUppers(L):
+    return [x.upper() for x in L if isinstance(x, str)]
+print toUppers(['Hello', 'world', 101])
